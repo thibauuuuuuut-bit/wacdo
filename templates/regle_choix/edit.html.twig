@@ -1,0 +1,59 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page (dynamique) #}
+{% block page_title %}Modifier la règle #{{ regle_choix.id }}{% endblock %}
+
+{# 2. Contenu du formulaire (style horizontal) #}
+{% block form_content %}
+    
+    {# Ligne pour le Menu #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.menu) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.menu) }}
+            <div class="form-text">À quel menu cette règle s'applique-t-elle ?</div>
+            {{ form_errors(form.menu) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Catégorie #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.categorie) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.categorie) }}
+            <div class="form-text">Quelle catégorie de produits est concernée ? (ex: Boissons)</div>
+            {{ form_errors(form.categorie) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Quantité #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.quantiteNecessaire) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.quantiteNecessaire) }}
+            <div class="form-text">Combien de produits de cette catégorie faut-il choisir ? (ex: 1)</div>
+            {{ form_errors(form.quantiteNecessaire) }}
+        </div>
+    </div>
+
+{% endblock %}
+
+{# 3. Bouton "Retour" #}
+{% block form_back_button %}
+    <a href="{{ path('app_regle_choix_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}
+
+{# 4. Bouton "Mettre à jour" #}
+{% block form_submit_button %}
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-circle"></i> Mettre à jour
+    </button>
+{% endblock %}

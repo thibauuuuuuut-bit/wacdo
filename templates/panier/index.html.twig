@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande en cours{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1 class="display-4 text-center mb-4">Commande en cours</h1>
+
+    {% if items is empty %}
+        <div class="alert alert-info text-center" role="alert">
+            Pas de commande en cours.
+        </div>
+
+        <div class="text-center mt-4">
+            {# Lien pour retourner à la boutique #}
+            <a href="{{ path('app_boutique') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-arrow-left"></i> Retour à la prise de commande
+            </a>
+        </div>
+    {% else %}
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr class="table-primary">
+                    <th scope="col">Article</th>
+                    <th scope="col" class="text-end">Prix Unitaire</th>
+                    <th scope="col" class="text-center">Quantité</th>
+                    <th scope="col" class="text-end">Total</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                {% for item in items %}
+                    <tr>
+                        <td>
+                                                        
+                            {# Nom principal (Produit ou Menu) #}
+                            <span class="fw-bold">{{ item.entity.nom }}</span>
+
+                            {% if item.type == 'menu' %}
+                                <span class="badge bg-info text-dark">Menu</span>
+                                
+                                {# Affichage des produits du menu (les "sous-lignes") #}
+                                {% if item.produitsDetails is defined and item.produitsDetails is not empty %}
+                                    <ul class="list-unstyled small ps-4 mb-0 mt-1">
+                                    {% for produit in item.produitsDetails %}
+                                        <li>
+                                            <i class="bi bi-arrow-return-right me-1 text-muted"></i>
+                                            {{ produit.nom }}
+                                            
+                                            {# Affiche le surcoût s'il existe #}
+                                            {% if produit.surcoutMenu > 0 %}
+                                                <span class="text-muted fst-italic">
+                                                    (+{{ produit.surcoutMenu|number_format(2, ',', ' ') }} €)
+                                                </span>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                    </ul>
+                                {% endif %}
+
+                            {% else %}
+                                <span class="badge bg-secondary">Produit</span>
+                            {% endif %}
+                            
+                        </td>
+                        
+                        {# Le prix unitaire inclut les surcoûts #}
+                        <td class="text-end">{{ item.price|number_format(2, ',', ' ') }} €</td>
+                        <td class="text-center">{{ item.quantity }}</td>
+                        <td class="text-end fw-bold">{{ item.subtotal|number_format(2, ',', ' ') }} €</td>
+                        <td>
+                            <a href="{{ path('panier_remove', {'key': item.key}) }}" class="btn btn-sm btn-danger" title="Retirer l'article">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end fs-5">Total de la commande :</th>
+                    <th class="text-end fs-5 text-primary">{{ total|number_format(2, ',', ' ') }} €</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{{ path('app_boutique') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Poursuivre la commande
+            </a>
+
+            <div class="btn-group">
+                <a href="{{ path('panier_clear') }}" class="btn btn-outline-danger">
+                    Vider le panier
+                </a>
+                <a href="{{ path('panier_validate') }}" class="btn btn-success">
+                    Valider la commande <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

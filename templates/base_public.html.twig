@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WACDO - Bienvenue{% endblock %}</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><text y='1.2em' font-size='96'>🍽️</text></svg>">
+
+    <!-- Intégration de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Intégration de Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        main {
+             padding-top: 56px; /* Ajoute le padding ici pour compenser la navbar fixe */
+        }
+        /* Style pour le nombre d'articles dans le panier (gardé au cas où) */
+        .cart-count { 
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.75em;
+            margin-left: 5px;
+            min-width: 20px;
+            text-align: center;
+        }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Barre de navigation publique très simple -->
+    <nav class="navbar navbar-expand navbar-dark bg-dark fixed-top"> {# Simplifié: expand sans -lg #}
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ path('app_login') }}">WACDO Restauration</a> {# Lien pointe vers le login #}
+            
+            
+        </div>
+    </nav>
+
+    {# Le conteneur principal prend maintenant la hauteur restante #}
+    <main class="flex-grow-1"> 
+        {% include '_flash_messages.html.twig' ignore missing %} 
+        {% block body %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block javascripts %}{% endblock %}
+</body>
+</html>
+

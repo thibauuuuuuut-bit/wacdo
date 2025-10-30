@@ -1,0 +1,74 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Ajouter un nouvel utilisateur{% endblock %}
+
+{# 2. Contenu du formulaire (style horizontal) #}
+{% block form_content %}
+    
+    {# Ligne pour le Nom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.nom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.nom) }}
+            {{ form_errors(form.nom) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Prénom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.prenom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.prenom) }}
+            {{ form_errors(form.prenom) }}
+        </div>
+    </div>
+
+    {# Ligne pour l'Email #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.email) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.email) }}
+            {{ form_errors(form.email) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Mot de passe (obligatoire à la création) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.plainPassword) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.plainPassword) }}
+            {{ form_errors(form.plainPassword) }}
+        </div>
+    </div>
+
+    {# Ligne pour les Rôles #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.roles) }}
+        </div>
+        <div class="col-md-9">
+            {# On supprime les attributs 'class' et 'style' qui cassaient l'affichage des checkboxes #}
+            {{ form_widget(form.roles) }}
+            {{ form_errors(form.roles) }}
+            {# On supprime le texte d'aide "Maintenez CTRL" qui est faux pour des checkboxes #}
+        </div>
+    </div>
+    
+
+{% endblock %}
+
+{# 3. Bouton "Retour" #}
+{% block form_back_button %}
+    <a href="{{ path('app_utilisateur_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}

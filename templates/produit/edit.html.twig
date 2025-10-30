@@ -1,0 +1,109 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page (dynamique) #}
+{% block page_title %}Modifier le produit "{{ produit.nom }}"{% endblock %}
+
+{# 2. Contenu du formulaire (avec grille manuelle) #}
+{% block form_content %}
+    
+    {# Ligne pour le Nom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.nom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.nom) }}
+            {{ form_errors(form.nom) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Description #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.description) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.description, {'attr': {'rows': 4}}) }}
+            {{ form_errors(form.description) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Prix #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.prix) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.prix) }}
+            {{ form_errors(form.prix) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Surcoût Menu #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.surcoutMenu) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.surcoutMenu) }}
+            {{ form_errors(form.surcoutMenu) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Catégorie #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.categorie) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.categorie) }}
+            {{ form_errors(form.categorie) }}
+        </div>
+    </div>
+
+    {# Ligne pour l'Image Actuelle (prévisualisation) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            <label>Image actuelle</label>
+        </div>
+        <div class="col-md-9">
+            <img src="{{ asset('images/produits/' ~ produit.photo) }}" alt="{{ produit.nom }}" class="img-thumbnail" style="width: 150px;">
+        </div>
+    </div>
+
+    {# Ligne pour l'Image (Upload) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.imageFile) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.imageFile) }}
+            {{ form_errors(form.imageFile) }}
+        </div>
+    </div>
+
+    
+    {# Ligne pour la Checkbox "Disponible" #}
+    <div class="row mb-3">
+        <div class="col-md-9 offset-md-3">
+            {# On utilise form_row pour qu'il affiche la case ET son label "Disponible" #}
+            {{ form_row(form.dispo) }}
+        </div>
+    </div>
+    
+
+{% endblock %}
+
+{# 3. Bouton "Retour" (inchangé) #}
+{% block form_back_button %}
+    <a href="{{ path('app_produit_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}
+
+{# 4. Bouton "Mettre à jour" (inchangé) #}
+{% block form_submit_button %}
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-circle"></i> Mettre à jour
+    </button>
+{% endblock %}

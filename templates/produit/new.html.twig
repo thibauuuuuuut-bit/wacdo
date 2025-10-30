@@ -1,0 +1,93 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Ajouter un nouveau produit{% endblock %}
+
+{# 2. Contenu du formulaire (avec grille manuelle pour l'alignement "tableau") #}
+{% block form_content %}
+    
+    {# Ligne pour le Nom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.nom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.nom) }}
+            {{ form_errors(form.nom) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Description #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.description) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.description, {'attr': {'rows': 4}}) }}
+            {{ form_errors(form.description) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Prix #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.prix) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.prix) }}
+            {{ form_errors(form.prix) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Surcoût Menu #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.surcoutMenu) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.surcoutMenu) }}
+            {{ form_errors(form.surcoutMenu) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Catégorie #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.categorie) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.categorie) }}
+            {{ form_errors(form.categorie) }}
+        </div>
+    </div>
+
+    {# Ligne pour l'Image (Upload) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.imageFile) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.imageFile) }}
+            {{ form_errors(form.imageFile) }}
+        </div>
+    </div>
+
+    {# Ligne pour la disponibilité #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.dispo) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.dispo) }}
+            {{ form_errors(form.dispo) }}
+        </div>
+    </div>
+
+{% endblock %}
+
+{# 3. Bouton "Retour" (inchangé) #}
+{% block form_back_button %}
+    <a href="{{ path('app_produit_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Ajouter une nouvelle catégorie{% endblock %}
+
+{# 2. Contenu du formulaire (style horizontal) #}
+{% block form_content %}
+    
+    {# Ligne pour le Nom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.nom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.nom) }}
+            {{ form_errors(form.nom) }}
+        </div>
+    </div>
+
+{% endblock %}
+
+{# 3. Bouton "Retour" #}
+{% block form_back_button %}
+    <a href="{{ path('app_categorie_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}
+
+{# Le bouton "Enregistrer" par défaut du layout sera utilisé #}

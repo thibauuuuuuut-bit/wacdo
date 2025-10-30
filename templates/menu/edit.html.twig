@@ -1,0 +1,91 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page (dynamique) #}
+{% block page_title %}Modifier le menu "{{ menu.nom }}"{% endblock %}
+
+{# 2. Contenu du formulaire (style horizontal) #}
+{% block form_content %}
+    
+    {# Ligne pour le Nom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.nom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.nom) }}
+            {{ form_errors(form.nom) }}
+        </div>
+    </div>
+
+    {# Ligne pour la Description #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.description) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.description, {'attr': {'rows': 4}}) }}
+            {{ form_errors(form.description) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Prix de base #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.prixBase) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.prixBase) }}
+            {{ form_errors(form.prixBase) }}
+        </div>
+    </div>
+
+    {# Ligne pour les Règles de Choix (la composition du menu) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.regleChoixs) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.regleChoixs, {'attr': {'class': 'form-select-lg', 'style': 'height: 150px;'}}) }}
+            {{ form_errors(form.regleChoixs) }}
+            <div class="form-text">
+                Maintenez CTRL (ou CMD sur Mac) pour sélectionner plusieurs règles.
+            </div>
+        </div>
+    </div>
+
+    {# Ligne pour l'Image Actuelle (prévisualisation) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            <label>Image actuelle</label>
+        </div>
+        <div class="col-md-9">
+            <img src="{{ asset('images/produits/' ~ menu.photo) }}" alt="{{ menu.nom }}" class="img-thumbnail" style="width: 150px;">
+        </div>
+    </div>
+
+    {# Ligne pour l'Image (Upload) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.imageFile) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.imageFile) }}
+            {{ form_errors(form.imageFile) }}
+        </div>
+    </div>
+
+{% endblock %}
+
+{# 3. Bouton "Retour" #}
+{% block form_back_button %}
+    <a href="{{ path('app_menu_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}
+
+{# 4. Bouton "Mettre à jour" #}
+{% block form_submit_button %}
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-circle"></i> Mettre à jour
+    </button>
+{% endblock %}

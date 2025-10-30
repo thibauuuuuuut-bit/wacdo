@@ -1,0 +1,52 @@
+{% extends '_layout_crud.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Gestion des Produits{% endblock %}
+
+{# 2. Lien du bouton "Ajouter" #}
+{% block add_button_path %}{{ path('app_produit_new') }}{% endblock %}
+
+{# 3. Colonnes du tableau #}
+{% block table_header %}
+    <th style="width: 80px;">Image</th>
+    <th>Nom</th>
+    <th>Catégorie</th>
+    <th class="text-end">Prix</th>
+    <th class="text-end">Surcoût Menu</th>
+    <th class="text-center">Disponible</th>
+{% endblock %}
+
+{# 4. Lignes du tableau #}
+{% block table_body %}
+    {% for produit in produits %}
+        <tr>
+            {# Données #}
+            <td>
+                <img src="{{ asset('images/produits/' ~ produit.photo) }}" alt="{{ produit.nom }}" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+            </td>
+            <td>{{ produit.nom }}</td>
+            <td>{{ produit.categorie.nom }}</td>
+            <td class="text-end">{{ produit.prix|number_format(2, ',', ' ') }} €</td>
+            <td class="text-end">{{ produit.surcoutMenu|number_format(2, ',', ' ') }} €</td>
+            <td class="text-center">
+                {% if produit.dispo %}
+                    <span class="badge bg-success">Oui</span>
+                {% else %}
+                    <span class="badge bg-danger">Non</span>
+                {% endif %}
+            </td>
+            
+            {# Actions #}
+            <td class="text-end">
+                <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn btn-warning btn-sm" title="Modifier">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                {{ include('produit/_delete_form.html.twig') }}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="7" class="text-center p-4">Aucun produit trouvé.</td> {# 6 colonnes + 1 action = 7 #}
+        </tr>
+    {% endfor %}
+{% endblock %}

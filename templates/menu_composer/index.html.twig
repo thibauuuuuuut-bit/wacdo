@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Composition - {{ menu.nom }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1 class="display-4">Composer : {{ menu.nom }}</h1>
+    <p class="lead">{{ menu.description }}</p>
+    <hr>
+
+    <form action="{{ path('menu_composer_add', {'id': menu.id}) }}" method="post">
+        
+        {% for item in choix %}
+            <fieldset class="mb-4">
+                <legend class="h4">
+                    Étape {{ loop.index }} : Choisissez votre {{ item.categorie.nom }} 
+                    <small class="text-muted">({{ item.regle.quantiteNecessaire }} requis)</small>
+                </legend>
+
+                {% if item.produits is empty %}
+                    <div class="alert alert-warning">Aucun produit disponible pour cette catégorie.</div>
+                {% else %}
+                    <div class="row row-cols-1 row-cols-md-3 g-3">
+                        
+                        {# 
+                           NOTE: Ce code suppose que quantiteNecessaire = 1 (utilise des boutons radio).
+                           Si besoin de choix multiples (checkboxes), la logique 
+                           du contrôleur 'add' devra aussi être adaptée.
+                        #}
+                        {% for produit in item.produits %}
+                        <div class="col">
+                            <div class="card h-100">
+                                <img src="{{ asset('images/produits/' ~ produit.photo) }}" class="card-img-top" alt="{{ produit.nom }}" style="height: 150px; object-fit: contain;">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ produit.nom }}</h5>
+                                    <p class="card-text small">{{ produit.description }}</p>
+                                </div>
+                                <div class="card-footer bg-white text-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" 
+                                               name="produits[{{ item.categorie.id }}]" 
+                                               id="prod_{{ produit.id }}" 
+                                               value="{{ produit.id }}"
+                                               required>
+                                        <label class="form-check-label fw-bold" for="prod_{{ produit.id }}">
+                                            Sélectionner
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </fieldset>
+        {% endfor %}
+
+        <div class="text-center mt-5">
+            <a href="{{ path('app_boutique') }}" class="btn btn-secondary btn-lg">Annuler</a>
+            <button type="submit" class="btn btn-success btn-lg">
+                Ajouter le menu au panier
+            </button>
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

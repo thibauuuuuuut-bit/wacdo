@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Historique des Commandes{% endblock %}
+
+{% block body %}
+<div class="container-fluid my-5">
+    <h1 class="display-4 text-dark mb-4">Gestion des Commandes</h1>
+    <p class="lead">Historique de toutes les commandes passées sur l'application.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>N° Commande</th>
+                        <th>Date & Heure</th>
+                        <th>Utilisateur</th>
+                        <th>Détail</th>
+                        <th class="text-end">Montant Total</th>
+                        <th class="text-center">Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in commandesData %}
+                        {% set commande = data.commande %}
+                        <tr>
+                            <td class="fw-bold">#{{ commande.id }}</td>
+                            <td>{{ commande.dateCreation|date('d/m/Y H:i:s') }}</td>
+                            <td>{{ commande.utilisateur.email }}</td>
+                            <td>
+                                {# Détail des lignes #}
+                                <ul class="list-unstyled mb-0 small">
+                                    {% for item in data.lignes %}
+                                        <li>
+                                            {% if item.type == 'produit' %}
+                                                <span class="fw-bold">{{ item.ligne.quantite }}x</span>
+                                                <span>{{ item.ligne.produit.nom }}</span>
+                                            {% elseif item.type == 'menu' %}
+                                                <span class="fw-bold">{{ item.ligneMenu.quantite }}x</span>
+                                                <span>{{ item.ligneMenu.menu.nom }}</span>
+                                                <ul class="list-unstyled ps-3">
+                                                    {% for produit in item.produits %}
+                                                        <li class="text-muted">
+                                                            <i class="bi bi-arrow-return-right me-1"></i>
+                                                            {{ produit.nom }}
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td class="text-end fw-bold">{{ commande.montantTotal|number_format(2, ',', ' ') }} €</td>
+                            <td class="text-center">
+                                {# Badge de statut #}
+                                {% if commande.statut == 'En attente' %}
+                                    <span class="badge bg-secondary">{{ commande.statut }}</span>
+                                {% elseif commande.statut == 'Prête' %}
+                                    <span class="badge bg-warning text-dark">{{ commande.statut }}</span>
+                                {% elseif commande.statut == 'Terminée' %}
+                                    <span class="badge bg-success">{{ commande.statut }}</span>
+                                {% else %}
+                                    <span class="badge bg-danger">{{ commande.statut }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center p-4">Aucune commande n'a encore été passée.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

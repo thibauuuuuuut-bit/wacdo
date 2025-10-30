@@ -1,0 +1,84 @@
+{% extends '_layout_form.html.twig' %}
+
+{# 1. Titre de la page (dynamique) #}
+{% block page_title %}Modifier l'utilisateur{{ utilisateur.email }}"{% endblock %}
+
+{# 2. Contenu du formulaire (style horizontal) #}
+{% block form_content %}
+    
+    {# Ligne pour le Nom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.nom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.nom) }}
+            {{ form_errors(form.nom) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Prénom #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.prenom) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.prenom) }}
+            {{ form_errors(form.prenom) }}
+        </div>
+    </div>
+
+    {# Ligne pour l'Email #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.email) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.email) }}
+            {{ form_errors(form.email) }}
+        </div>
+    </div>
+
+    {# Ligne pour le Mot de passe (optionnel en édition) #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.plainPassword) }}
+        </div>
+        <div class="col-md-9">
+            {{ form_widget(form.plainPassword) }}
+            {{ form_errors(form.plainPassword) }}
+            <div class="form-text text-muted">
+                Laissez ce champ vide pour ne pas modifier le mot de passe.
+            </div>
+        </div>
+    </div>
+    
+    {# Ligne pour les Rôles #}
+    <div class="row mb-3">
+        <div class="col-md-3 text-md-end">
+            {{ form_label(form.roles) }}
+        </div>
+        <div class="col-md-9">
+            
+            {{ form_widget(form.roles) }}
+            {{ form_errors(form.roles) }}
+        
+        </div>
+    </div>
+    
+
+{% endblock %}
+
+{# 3. Bouton "Retour" #}
+{% block form_back_button %}
+    <a href="{{ path('app_utilisateur_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+{% endblock %}
+
+{# 4. Bouton "Mettre à jour" #}
+{% block form_submit_button %}
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-circle"></i> Mettre à jour
+    </button>
+{% endblock %}

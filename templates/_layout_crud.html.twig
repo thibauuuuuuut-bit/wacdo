@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block title %}Gestion des données{% endblock %}
+{% block body %}
+    <div class="container-fluid my-5">
+        
+        {# --------------------------------------------------- #}
+        {# 1. Le Titre et le Bouton "Ajouter"                  #}
+        {# --------------------------------------------------- #}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-4 text-dark">
+                {% block page_title %}Gestion{% endblock %}
+            </h1>
+            <a href="{% block add_button_path %}{% endblock %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle me-2"></i> 
+                Ajouter
+            </a>
+        </div>
+
+        {# --------------------------------------------------- #}
+        {# 2. La structure de base du tableau                  #}
+        {# --------------------------------------------------- #}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            {# Ce bloc sera rempli par le template enfant (ex: <th>Nom</th>, <th>Prix</th>) #}
+                            {% block table_header %}
+                                <th>Nom</th>
+                            {% endblock %}
+                            
+                            {# La colonne "Actions", commune à tous #}
+                            <th class="text-end" style="width: 150px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {# Ce bloc sera rempli par le template enfant (la boucle {% for %}) #}
+                        {% block table_body %}
+                            <tr>
+                                <td colspan="100%" class="text-center p-4">
+                                    Contenu de la table à définir.
+                                </td>
+                            </tr>
+                        {% endblock %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}

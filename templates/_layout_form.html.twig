@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            {# J'ai mis col-lg-8 pour donner un peu plus de place aux formulaires plus longs (comme Produits) #}
+            <div class="col-lg-8">
+                
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        {# 2. Le titre de la page (ex: "Ajouter un produit") #}
+                        <h1 class="h4 mb-0">{% block page_title %}Formulaire{% endblock %}</h1>
+                    </div>
+                    <div class="card-body">
+                        
+                        {# Le 'form' doit être passé par le contrôleur #}
+                        {{ form_start(form) }}
+
+                        {# 3. Un bloc pour le contenu principal du formulaire #}
+                        <div class="my-3">
+                            {% block form_content %}
+                                {# Par défaut, affiche tous les champs. 
+                                   Les templates enfants peuvent redéfinir ce bloc 
+                                   pour n'afficher que certains champs (ex: form_row(form.nom)) #}
+                                {{ form_widget(form) }}
+                            {% endblock %}
+                        </div>
+
+                        {# 4. Les boutons d'action #}
+                        <div class="d-flex justify-content-between mt-4">
+                            {# Un bloc pour le bouton "Retour" (pour configurer le lien) #}
+                            {% block form_back_button %}
+                                <a href="#" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Retour
+                                </a>
+                            {% endblock %}
+                            
+                            {# Un bloc pour le bouton "Enregistrer" (pour configurer le texte) #}
+                            {% block form_submit_button %}
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Enregistrer
+                                </button>
+                            {% endblock %}
+                        </div>
+
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+{% endblock %}

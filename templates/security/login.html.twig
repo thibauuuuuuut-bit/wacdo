@@ -1,0 +1,78 @@
+{% extends 'base_public.html.twig' %}
+
+{% block title %}Connexion - Wacdo{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }} 
+    <style>
+        /* Applique le centrage au conteneur 'main' hérité */
+        main { 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* min-height: 100vh; est maintenant sur le body dans base_public */
+            padding-top: 56px; /* Maintient le dégagement pour la navbar */
+             padding-bottom: 2rem; /* Ajoute un peu d'espace en bas */
+        }
+        .login-card {
+            max-width: 400px;
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            background-color: white;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="card login-card">
+        <div class="card-body">
+            <h1 class="card-title text-center mb-4 text-primary fw-bold">Connexion</h1>
+            <p class="text-center text-muted mb-4">Accédez à votre espace sécurisé.</p>
+
+            {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {# Utilisation de 'security' pour le domaine de traduction des erreurs de login #}
+                    Erreur de connexion : {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_login') }}">
+            
+                <div class="mb-3">
+                    <label for="inputEmail" class="form-label">Email (Nom d'utilisateur)</label>
+                    {# name="_username" est utilisé par Symfony Security #}
+                    <input type="email" value="{{ last_username }}" name="_username" id="inputEmail" 
+                           class="form-control" 
+                           autocomplete="email" required autofocus>
+                </div>
+
+                <div class="mb-3">
+                    <label for="inputPassword" class="form-label">Mot de passe</label>
+                    {# name="_password" est utilisé par Symfony Security #}
+                    <input type="password" name="_password" id="inputPassword" 
+                           class="form-control" 
+                           autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" 
+                            class="btn btn-primary btn-lg">
+                        Se connecter
+                    </button>
+                </div>
+            </form>
+
+            {# --- AJOUT DU TEXTE RGPD  #}
+            <p class="text-center text-muted small mt-4 mb-0">
+                En vous connectant, vous acceptez que vos données (Nom, Prénom, Email) 
+                soient utilisées uniquement pour le suivi interne des commandes Wacdo.
+            </p>
+           
+
+        </div>
+    </div>
+{% endblock %}

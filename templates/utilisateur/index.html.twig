@@ -1,0 +1,58 @@
+{% extends '_layout_crud.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Gestion des Utilisateurs{% endblock %}
+
+{# 2. Lien du bouton "Ajouter" #}
+{% block add_button_path %}{{ path('app_utilisateur_new') }}{% endblock %}
+
+{# 3. Colonnes du tableau #}
+{% block table_header %}
+    <th>ID</th>
+    <th>Nom</th>
+    <th>Prénom</th>
+    <th>Email (Identifiant)</th>
+    <th>Rôles</th>
+{% endblock %}
+
+{# 4. Lignes du tableau #}
+{% block table_body %}
+    {% for utilisateur in utilisateurs %}
+        <tr>
+            {# Données #}
+            <td>{{ utilisateur.id }}</td>
+            <td>{{ utilisateur.nom }}</td>
+            <td>{{ utilisateur.prenom }}</td>
+            <td>{{ utilisateur.email }}</td>
+            <td>
+                {# Boucle sur les rôles pour un affichage joli avec des badges #}
+                {% for role in utilisateur.roles %}
+                    {% if role == 'ROLE_ADMIN' %}
+                        <span class="badge bg-danger">{{ role }}</span>
+                    {% elseif role == 'ROLE_PREPARATION' %}
+                        <span class="badge bg-warning text-dark">{{ role }}</span>
+                    {% elseif role == 'ROLE_ACCUEIL' %}
+                        <span class="badge bg-info text-dark">{{ role }}</span>
+                    {% else %}
+                        {# Affiche les autres rôles (comme ROLE_USER) s'ils existent #}
+                        <span class="badge bg-secondary">{{ role }}</span>
+                    {% endif %}
+                {% else %}
+                    <span class="text-muted fst-italic">Aucun rôle</span>
+                {% endfor %}
+            </td>
+            
+            {# Actions #}
+            <td class="text-end">
+                <a href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}" class="btn btn-warning btn-sm" title="Modifier">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                {{ include('utilisateur/_delete_form.html.twig') }}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6" class="text-center p-4">Aucun utilisateur trouvé.</td> {# 5 colonnes + 1 action = 6 #}
+        </tr>
+    {% endfor %}
+{% endblock %}

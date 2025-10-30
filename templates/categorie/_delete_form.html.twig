@@ -1,0 +1,13 @@
+{# 
+Ce formulaire est un 'partial' réutilisable.
+Il envoie une requête POST sécurisée (CSRF) vers la route 'app_categorie_delete'.
+#}
+<form method="post" action="{{ path('app_categorie_delete', {'id': categorie.id}) }}" 
+      style="display: inline-block;" 
+      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie ?');">
+      
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+    <button class="btn btn-danger btn-sm" title="Supprimer">
+        <i class="bi bi-trash"></i>
+    </button>
+</form>

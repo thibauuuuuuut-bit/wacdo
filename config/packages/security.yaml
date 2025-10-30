@@ -1,39 +1,80 @@
 security:
-    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    
+    # --- HASHER DE MOT DE PASSE ---
     password_hashers:
-        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+        App\Entity\Utilisateur:
+            algorithm: auto
+
+    # --- FOURNISSEUR D'UTILISATEURS ---
     providers:
-        users_in_memory: { memory: null }
+        app_user_provider:
+            # Notre fournisseur est une entité Doctrine.
+            entity:
+                class: App\Entity\Utilisateur # La classe à utiliser
+                property: email # Le champ à utiliser comme "username" pour le login
+
+    # --- PARE-FEU (FIREWALLS) ---
+    # Définit les zones de sécurité de notre application.
     firewalls:
+        # La zone 'dev' est pour les outils de débogage (barre de profilage, etc.)
+        # On désactive la sécurité pour ces routes.
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
+            
+        # 'main' est notre pare-feu principal, pour tout le reste du site.
         main:
-            lazy: true
-            provider: users_in_memory
-
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#the-firewall
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
-
-    # Easy way to control access for large sections of your site
-    # Note: Only the *first* access control that matches will be used
+            lazy: true # Optimisation : ne charge la sécurité que si c'est nécessaire
+            provider: app_user_provider # On lui dit d'utiliser notre fournisseur d'utilisateurs
+            
+            # --- GESTION DE LA CONNEXION (LOGIN) ---
+            form_login:
+                login_path: app_login # Nom de la route pour la page de connexion (GET)
+                check_path: app_login # Nom de la route où le formulaire est envoyé (POST)
+                
+                # CIBLE APRÈS LOGIN :
+                # C'est ici qu'on envoie l'utilisateur après un login réussi.
+                # On pointe vers notre "aiguilleur" (MainController).
+                default_target_path: app_home
+            
+            # --- GESTION DE LA DÉCONNEXION (LOGOUT) ---
+            logout:
+                path: app_logout # Nom de la route pour se déconnecter
+                
+                # CIBLE APRÈS LOGOUT :
+                # On redirige vers la page de login, car elle est 100% publique.
+                target: app_login 
+            
+    # --- CONTRÔLE D'ACCÈS ---
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        
+        # Règle 1 : La racine ('/')
+        # On demande à l'utilisateur d'être au minimum connecté.
+        # Cela correspond à notre DashboardController (aiguilleur) qui demande ROLE_USER.
+        - { path: ^/$, roles: IS_AUTHENTICATED_FULLY } 
+        
+        # Règle 2 : Le login et logout
+        # Doivent être accessibles à TOUT LE MONDE (public).
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/logout, roles: PUBLIC_ACCESS }
+        
+        # Règle 3 : Zone Admin
+        # Seul le ROLE_ADMIN peut accéder aux URL commençant par /admin
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        
+        # Règle 4 : Zone Préparation
+        # Seul le ROLE_PREPARATION peut accéder aux URL commençant par /preparation
+        - { path: ^/preparation, roles: ROLE_PREPARATION }
+        
+        # NOTE : On ne met pas de règle pour /boutique, /panier, /profil ici
+        # car nous gérons la sécurité manuellement dans ces contrôleurs
+        # (pour autoriser ACCUEIL ET ADMIN, mais pas PREPARATION).
 
+# --- Configuration pour l'environnement de test ---
 when@test:
     security:
         password_hashers:
-            # By default, password hashers are resource intensive and take time. This is
-            # important to generate secure password hashes. In tests however, secure hashes
-            # are not important, waste resources and increase test times. The following
-            # reduces the work factor to the lowest possible values.
-            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-                algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon
+            # Utilise un hachage 'plaintext' (aucun hachage) pour les tests
+            # afin d'accélérer l'exécution.
+            App\Entity\Utilisateur:
+                algorithm: plaintext

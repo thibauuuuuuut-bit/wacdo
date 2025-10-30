@@ -1,0 +1,54 @@
+{% extends '_layout_crud.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Gestion des Menus{% endblock %}
+
+{# 2. Lien du bouton "Ajouter" #}
+{% block add_button_path %}{{ path('app_menu_new') }}{% endblock %}
+
+{# 3. Colonnes du tableau #}
+{% block table_header %}
+    <th style="width: 80px;">Image</th>
+    <th>Nom</th>
+    <th>Description</th>
+    <th class="text-end">Prix de Base</th>
+    <th>Composition (Règles)</th>
+{% endblock %}
+
+{# 4. Lignes du tableau #}
+{% block table_body %}
+    {% for menu in menus %}
+        <tr>
+            {# Données #}
+            <td>
+                {# J'utilise le chemin d'upload que tu avais dans ton template d'accueil #}
+                <img src="{{ asset('images/produits/' ~ menu.photo) }}" alt="{{ menu.nom }}" class="img-fluid rounded" style="width: 60px; height: 60px; object-fit: cover;">
+            </td>
+            <td>{{ menu.nom }}</td>
+            <td>{{ menu.description|slice(0, 50) }}{{ menu.description|length > 50 ? '...' : '' }}</td>
+            <td class="text-end">{{ menu.prixBase|number_format(2, ',', ' ') }} €</td>
+            <td>
+                {# Affiche les règles associées à ce menu #}
+                <ul class="list-unstyled mb-0 small">
+                    {% for regle in menu.regleChoixs %}
+                        <li>{{ regle.quantiteNecessaire }}x {{ regle.categorie.nom }}</li>
+                    {% else %}
+                        <span class="text-muted fst-italic">Aucune règle</span>
+                    {% endfor %}
+                </ul>
+            </td>
+            
+            {# Actions #}
+            <td class="text-end">
+                <a href="{{ path('app_menu_edit', {'id': menu.id}) }}" class="btn btn-warning btn-sm" title="Modifier">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                {{ include('menu/_delete_form.html.twig') }}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6" class="text-center p-4">Aucun menu trouvé.</td> {# 5 colonnes + 1 action = 6 #}
+        </tr>
+    {% endfor %}
+{% endblock %}

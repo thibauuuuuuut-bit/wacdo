@@ -1,0 +1,44 @@
+{% extends '_layout_crud.html.twig' %}
+
+{# 1. Titre de la page #}
+{% block page_title %}Gestion des Règles de Choix{% endblock %}
+
+{# 2. Lien du bouton "Ajouter" #}
+{% block add_button_path %}{{ path('app_regle_choix_new') }}{% endblock %}
+
+{# 3. Colonnes du tableau #}
+{% block table_header %}
+    <th>ID</th>
+    <th>Règle (Description)</th>
+    <th>Menu Associé</th>
+{% endblock %}
+
+{# 4. Lignes du tableau #}
+{% block table_body %}
+    {% for regle in regle_choixs %} {# Note: la variable s'appelle regle_choixs (avec 's') #}
+        <tr>
+            {# Données #}
+            <td>{{ regle.id }}</td>
+            <td>
+                {# On affiche la règle de manière descriptive #}
+                <span class="fw-bold">{{ regle.quantiteNecessaire }}x</span> {{ regle.categorie.nom }}
+            </td>
+            <td>
+                {# Affiche le menu auquel cette règle est liée #}
+                <a href="{{ path('app_menu_edit', {'id': regle.menu.id}) }}">{{ regle.menu.nom }}</a>
+            </td>
+            
+            {# Actions #}
+            <td class="text-end">
+                <a href="{{ path('app_regle_choix_edit', {'id': regle.id}) }}" class="btn btn-warning btn-sm" title="Modifier">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                {{ include('regle_choix/_delete_form.html.twig', {'regle_choix': regle}) }} {# On passe la variable #}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="4" class="text-center p-4">Aucune règle de choix trouvée.</td> {# 3 colonnes + 1 action = 4 #}
+        </tr>
+    {% endfor %}
+{% endblock %}
